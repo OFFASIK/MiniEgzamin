@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1> Заметки: </h1>
+
+{% if notes %}
+    {% for note in notes %}
+        <div class="note-card">
+            <h2><a href="{{ url_for('note_detail', id=note['id']) }}">{{ note['title'] }}</a></h2>
+            <p>{{ note['content'][:100] }}...</p>
+            <a href="{{ url_for('note_edit', id=note['id']) }}">Редактировать</a>
+            <form action="{{ url_for('note_delete', id=note['id']) }}" method="POST" style="display:inline">
+                <button type="submit" onclick="return confirm('Удалить заметку?')">Удалить</button>
+            </form>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Заметок пока нет. <a href="{{ url_for('note_new') }}">Создать первую?</a></p>
+{% endif %}
+{% endblock %}
+

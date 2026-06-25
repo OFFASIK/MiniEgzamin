@@ -1,0 +1,26 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: black;
+    color: red ;
+}
+
+a {
+    color: red;
+    margin-right: 10px;
+}
+
+button {
+    background-color: red;
+    color: black;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+input {
+    background-color: #1a1a1a;
+    color: red;
+    border: 1px solid red;
+    padding: 5px;
+}
